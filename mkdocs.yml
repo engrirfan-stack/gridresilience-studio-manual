@@ -1,0 +1,66 @@
+site_name: GridResilience Studio Manual
+site_description: User manual for GridResilience Studio — an OpenDSS-based distribution grid resilience and restoration studio.
+site_author: Irfan Ullah, Texas A&M University
+repo_url: https://github.com/engrirfan-stack/gridresilience-studio-manual
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.tabs
+    - navigation.sections
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quick Start — Your First Circuit: getting-started/quickstart.md
+  - User Guide:
+      - Interface Overview: user-guide/interface-overview.md
+      - Circuit Modeling: user-guide/circuit-modeling.md
+      - Component Library: user-guide/component-library.md
+      - SST Data Center Interface: user-guide/sst-data-center.md
+      - GridMate Assistant: user-guide/gridmate.md
+  - Studies:
+      - Power Flow: studies/power-flow.md
+      - Optimal Power Flow (OPF): studies/opf.md
+      - Fault Analysis: studies/fault-analysis.md
+      - Maximal Load Delivery (MLD): studies/mld.md
+      - Block/Sectionalizing Restoration (BSR): studies/restoration.md
+      - AI Restoration: studies/ai-restoration.md
+  - Reference:
+      - OpenDSS Component Property Reference: reference/opendss-component-reference.md
