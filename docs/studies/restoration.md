@@ -3,6 +3,15 @@
 The Restoration workspace plans switching and dispatch to restore service over a time
 horizon after an outage, rather than a single snapshot.
 
+## System model
+
+A typical restoration study on the [IEEE 13-bus test feeder](../index.md) starts from a
+contingency such as line 671–692 (the normally-closed tie switch shown dashed in the one-line
+diagram) opening unexpectedly, isolating the 692/675 lateral. The [MLD](mld.md) worked example
+shows what a healthy-topology solve looks like on this same feeder — restoration solves the
+harder version of that problem: which switches to operate, and in what order over the
+horizon, to get as much load back as the remaining topology allows.
+
 ## Settings
 
 | Field | Options |
@@ -36,4 +45,7 @@ your contingency/demand scenario set there first.
 Click **Run Restoration**. The app writes a restoration manifest tied to your current model;
 native execution uses the installed BSR or AI Restoration adapter. Results include the
 restoration timeline (which loads/blocks come back online at each step) and the switching
-sequence used to get there.
+sequence used to get there — for example, a horizon-6 run might report the 692/675 lateral
+re-energized by an alternate switching path at step 2, with the remaining feeder unaffected
+throughout, or, for a more severe contingency, a partial restoration with specific loads
+left shed for the full horizon because no feasible switching path reaches them.

@@ -4,6 +4,14 @@ AI Restoration is one of the four methods available in the
 [Restoration workspace](restoration.md), and also has its own dedicated sidebar page for
 quickly loading a saved restoration result.
 
+## System model
+
+As with [Restoration](restoration.md), a typical AI Restoration study on the
+[IEEE 13-bus test feeder](../index.md) starts from a set of outage scenarios generated in the
+[Scenario Generator](../user-guide/circuit-modeling.md#scenario-generator) — for example,
+varying which line opens and what load level is in effect — rather than the single fixed
+contingency a BSR run is scoped to.
+
 ## How it differs from optimization-based BSR
 
 Full-horizon and rolling-horizon BSR solve a mixed-integer optimization problem directly

@@ -3,6 +3,12 @@
 MLD finds the switching state and dispatch that maximizes served load (optionally weighted by
 priority) after a disturbance, using PowerModelsONM.jl.
 
+## System model
+
+The worked example below runs single-network MLD against the
+[IEEE 13-bus test feeder](../index.md), with default settings and no constraint toggles
+enabled.
+
 ## Settings
 
 | Field | Options |
@@ -42,3 +48,24 @@ Leave all toggles off to run with ONM's full default constraint set.
 
 Click **Run MLD**. Results report the optimal switching state, served-load percentage, and
 per-bus dispatch, and animate on the one-line diagram exactly like a power flow result.
+
+## Worked example
+
+Single-network MLD solved on the IEEE 13-bus feeder (`LPUBFDiagPowerModel`, HiGHS, default
+constraints):
+
+| Metric | Value |
+|---|---|
+| Termination status | OPTIMAL |
+| Solve time | 0.13 s |
+| Restored loads | 15 of 15 (100%) |
+| Restored active power | 3449.3 kW |
+| Restored reactive power | 2086.9 kvar |
+| Objective value | 300.0 |
+| Closed switches | 1 |
+
+With no contingency applied and the default constraint set, MLD confirms the feeder can serve
+its entire load with the normal switching configuration — every one of the 15 load points is
+restored and nothing is shed. The same run against a feeder with an open line or a switching
+contingency will instead show which loads *can't* be served under the resulting topology, and
+which switch operations recover the most load — that's the scenario MLD is built for.

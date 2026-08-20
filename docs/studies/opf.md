@@ -41,7 +41,34 @@ automatically based on what's actually present in the model and the selected for
     Whichever solver you select must be installed and licensed in your local environment.
     Gurobi licensing is never stored in the project file.
 
+## System model
+
+The worked example below uses the [IEEE 13-bus test feeder](../index.md), solved with the
+`LPUBFDiagPowerModel` formulation and HiGHS.
+
 ## Running and results
 
 Click **Run OPF**. Results include the optimized dispatch, voltage profile, and objective
 value, and — like every study here — animate directly on the shared one-line diagram.
+
+## Worked example
+
+| Metric | Value |
+|---|---|
+| Termination status | OPTIMAL |
+| Solve time | 0.017 s |
+| Formulation | `LPUBFDiagPowerModel` |
+| Solver | HiGHS |
+
+!!! warning "Known limitation with this formulation"
+    On this pipeline, `LPUBFDiagPowerModel` solves and terminates `OPTIMAL` correctly, but its
+    per-unit voltage and physical-kW result fields aren't fully populated in the exported
+    summary for this feeder — the objective and dispatch solve correctly, but voltage-profile
+    and loss reporting for this specific formulation needs a fix before it's trustworthy for
+    presentation here. For a fully populated voltage/loss/loading result on this same feeder,
+    see the [Power Flow worked example](power-flow.md#worked-example), or use `ACPUPowerModel`
+    with the Ipopt solver, which we also tested and traced to a convergence issue on this
+    particular feeder rather than a reporting gap.
+
+We're tracking both issues; this manual will be updated with a fully populated OPF result once
+they're fixed.

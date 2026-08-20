@@ -3,6 +3,12 @@
 Fault Analysis runs directly on the shared one-line diagram — no separate model to build or
 keep in sync.
 
+## System model
+
+The worked example below uses the [IEEE 13-bus test feeder](../index.md), applying faults at
+bus 671 (a main three-phase junction) and bus 634 (a 480 V bus just downstream of the
+`XFM1` step-down transformer).
+
 ## Selecting fault buses
 
 In the **Fault Analysis Settings** drawer, select one or more buses from the list (populated
@@ -30,3 +36,20 @@ silently returning a non-converged result.
 Click **Run Fault Study**. Results report fault current magnitude and post-fault voltage at
 every bus, for every case — export them from the **Results** workspace tab, or ask
 [GridMate](../user-guide/gridmate.md) to summarize a specific case.
+
+## Worked example
+
+Two independent fault cases solved on the IEEE 13-bus feeder (fault resistance 0.001 Ω):
+
+| Case | Bus | Fault type | Fault current | System minimum voltage |
+|---|---|---|---|---|
+| 1 | 671 | Three-phase-to-ground | ≈5850–5949 A per phase | 0.0021 pu |
+| 2 | 634 | Single line-to-ground | ≈16,400 A | 0.0592 pu |
+
+Both cases converged. The three-phase fault at 671 (a main feeder junction, three phases
+present) draws roughly 5.9 kA per phase and collapses system voltage almost to zero, as
+expected for a solid three-phase fault close to the substation electrically. The
+single-line-to-ground fault at 634 — a low-voltage (480 V) bus just downstream of the `XFM1`
+transformer — draws a much higher fault current in amperes because of the low nominal voltage
+at that bus, even though the fault is electrically farther from the source; this is a normal
+characteristic of LV buses just past a step-down transformer, not a modeling artifact.
