@@ -69,3 +69,8 @@ its entire load with the normal switching configuration — every one of the 15 
 restored and nothing is shed. The same run against a feeder with an open line or a switching
 contingency will instead show which loads *can't* be served under the resulting topology, and
 which switch operations recover the most load — that's the scenario MLD is built for.
+
+<figure markdown>
+  ![All 15 load points restored under the default topology](../assets/images/ieee13_mld_restored.png)
+  <figcaption>A healthy-topology baseline — compare this to a contingency run to see MLD do real work.</figcaption>
+</figure>

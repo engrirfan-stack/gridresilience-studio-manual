@@ -56,6 +56,11 @@ Per-phase bus voltages (selected buses, pu):
 | 611 | 0.9608 | — | — |
 | 652 | 0.9753 | — | — |
 
+<figure markdown>
+  ![Voltage profile across all buses on the IEEE 13-bus feeder](../assets/images/ieee13_voltage_profile.png)
+  <figcaption>Every bus stays within the &plusmn;5% ANSI band under nominal load.</figcaption>
+</figure>
+
 Line loading (percentage of each line's configured normal ampere rating):
 
 | Line | Max current (A) | Rating (A) | Loading |
@@ -65,6 +70,11 @@ Line loading (percentage of each line's configured normal ampere rating):
 | 670–671 | 473.8 | 400 | 118.4% |
 | 671–692 | 230.9 | 400 | 57.7% |
 | 692–675 | 206.8 | 400 | 51.7% |
+
+<figure markdown>
+  ![Line loading percentages across the six most-loaded lines](../assets/images/ieee13_line_loading.png)
+  <figcaption>Loading above 100% (red) is driven by the reference file's default line rating, per the note below.</figcaption>
+</figure>
 
 !!! note "About the 650–632 loading figure"
     The IEEE 13-bus reference file ships with a flat 400 A `NormAmps` rating on every line by

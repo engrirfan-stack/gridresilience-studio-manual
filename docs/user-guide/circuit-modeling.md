@@ -19,7 +19,9 @@ file tree). The importer:
   scenario tooling downstream doesn't fail on an undefined `pmult`/`qmult`
 
 The app ships several reference feeders out of the box, including the **IEEE 13-bus**,
-**123-bus**, and **240-bus (Iowa)** test systems shown throughout this manual.
+**123-bus**, and **240-bus (Iowa)** test systems — see
+[Reference Feeders](reference-feeders.md) for diagrams of each, rendered from their real
+circuit data.
 
 ## Bus coordinates and the one-line layout
 

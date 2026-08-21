@@ -53,3 +53,8 @@ single-line-to-ground fault at 634 — a low-voltage (480 V) bus just downstream
 transformer — draws a much higher fault current in amperes because of the low nominal voltage
 at that bus, even though the fault is electrically farther from the source; this is a normal
 characteristic of LV buses just past a step-down transformer, not a modeling artifact.
+
+<figure markdown>
+  ![Fault current comparison between the two cases](../assets/images/ieee13_fault_current.png)
+  <figcaption>Fault current in amperes scales with how close a bus sits to the substation electrically and how low its nominal voltage is.</figcaption>
+</figure>

@@ -53,6 +53,7 @@ nav:
   - User Guide:
       - Interface Overview: user-guide/interface-overview.md
       - Circuit Modeling: user-guide/circuit-modeling.md
+      - Reference Feeders: user-guide/reference-feeders.md
       - Component Library: user-guide/component-library.md
       - SST Data Center Interface: user-guide/sst-data-center.md
       - GridMate Assistant: user-guide/gridmate.md
