@@ -31,10 +31,19 @@ topology matters more than in a small feeder.
 
 ## Iowa 240-Bus
 
-A large synthetic distribution network (240 buses) used for multi-network/time-series MLD and
-restoration studies where a bigger, denser topology is needed. See
-[Circuit Modeling](circuit-modeling.md) for how to import any of these — or your own feeder —
-into a new document.
+A large synthetic distribution network (437 buses in its full model, commonly referred to by
+its nominal 240-bus size) used for multi-network/time-series MLD and restoration studies where
+a bigger, denser topology is needed. This feeder's reference file doesn't ship geographic bus
+coordinates, so the diagram below is a force-directed topology graph — real branch
+connectivity, auto-laid-out rather than geographically placed:
+
+<figure markdown>
+  ![Iowa 240-bus topology graph](../assets/images/iowa240_topology.png)
+  <figcaption>437 buses, 439 branches, laid out by connectivity (Kamada&ndash;Kawai) since no geographic coordinates are available in the reference file.</figcaption>
+</figure>
+
+See [Circuit Modeling](circuit-modeling.md) for how to import any of these — or your own
+feeder — into a new document.
 
 ## Loading a reference feeder
 

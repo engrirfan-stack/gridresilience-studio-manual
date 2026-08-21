@@ -42,6 +42,8 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.superfences
   - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
   - attr_list
   - md_in_html
 
@@ -65,4 +67,5 @@ nav:
       - Block/Sectionalizing Restoration (BSR): studies/restoration.md
       - AI Restoration: studies/ai-restoration.md
   - Reference:
+      - Supported Formats & Roadmap: reference/supported-formats.md
       - OpenDSS Component Property Reference: reference/opendss-component-reference.md

@@ -5,9 +5,9 @@ priority) after a disturbance, using PowerModelsONM.jl.
 
 ## System model
 
-The worked example below runs single-network MLD against the
-[IEEE 13-bus test feeder](../index.md), with default settings and no constraint toggles
-enabled.
+The worked examples below run single-network MLD against all three bundled [reference
+feeders](../user-guide/reference-feeders.md), with default settings and no constraint toggles
+enabled — no contingency applied, so a healthy feeder should restore 100% of its load.
 
 ## Settings
 
@@ -49,28 +49,62 @@ Leave all toggles off to run with ONM's full default constraint set.
 Click **Run MLD**. Results report the optimal switching state, served-load percentage, and
 per-bus dispatch, and animate on the one-line diagram exactly like a power flow result.
 
-## Worked example
+## Worked examples
 
-Single-network MLD solved on the IEEE 13-bus feeder (`LPUBFDiagPowerModel`, HiGHS, default
-constraints):
+=== "IEEE 13-Bus"
 
-| Metric | Value |
-|---|---|
-| Termination status | OPTIMAL |
-| Solve time | 0.13 s |
-| Restored loads | 15 of 15 (100%) |
-| Restored active power | 3449.3 kW |
-| Restored reactive power | 2086.9 kvar |
-| Objective value | 300.0 |
-| Closed switches | 1 |
+    | Metric | Value |
+    |---|---|
+    | Termination status | OPTIMAL |
+    | Solve time | 0.13 s |
+    | Restored loads | 15 of 15 (100%) |
+    | Restored active power | 3449.3 kW |
+    | Restored reactive power | 2086.9 kvar |
+    | Objective value | 300.0 |
+    | Closed switches | 1 |
 
-With no contingency applied and the default constraint set, MLD confirms the feeder can serve
-its entire load with the normal switching configuration — every one of the 15 load points is
-restored and nothing is shed. The same run against a feeder with an open line or a switching
-contingency will instead show which loads *can't* be served under the resulting topology, and
-which switch operations recover the most load — that's the scenario MLD is built for.
+    With no contingency applied and the default constraint set, MLD confirms the feeder can
+    serve its entire load with the normal switching configuration — every one of the 15 load
+    points is restored and nothing is shed.
 
-<figure markdown>
-  ![All 15 load points restored under the default topology](../assets/images/ieee13_mld_restored.png)
-  <figcaption>A healthy-topology baseline — compare this to a contingency run to see MLD do real work.</figcaption>
-</figure>
+    <figure markdown>
+      ![All 15 load points restored under the default topology](../assets/images/ieee13_mld_restored.png)
+      <figcaption>A healthy-topology baseline — compare this to a contingency run to see MLD do real work.</figcaption>
+    </figure>
+
+=== "IEEE 123-Bus"
+
+    | Metric | Value |
+    |---|---|
+    | Termination status | OPTIMAL |
+    | Solve time | 1.0 s |
+    | Restored loads | **0 of 91** |
+    | Objective value | 301.91 |
+
+    !!! bug "Real result, not expected behavior"
+        This is a genuine defect we found while building this manual, not an illustrative
+        example — MLD terminates `OPTIMAL`/`FEASIBLE_POINT` on the 123-bus feeder but restores
+        **zero** of its 91 loads, even though the exact same feeder solves a completely normal,
+        fully-served power flow with no contingency applied (see the
+        [Power Flow worked example](power-flow.md#worked-examples)). The 13-bus feeder above,
+        run through the identical MLD pipeline, correctly restores 100% of its load. We're
+        tracking this as a bug rather than hiding it — see the task chip attached to this
+        session, or the note on this manual's own repository.
+
+=== "Iowa 240-Bus"
+
+    | Metric | Value |
+    |---|---|
+    | Termination status | OPTIMAL |
+    | Solve time | 36.8 s |
+    | Restored loads | 192 |
+    | Restored active power | 1167.3 kW |
+    | Restored reactive power | 406.2 kvar |
+    | Objective value | 600.0 |
+
+    A much larger MIP takes proportionally longer to solve (36.8 s vs. sub-second on the two
+    smaller feeders). MLD's restored-power figures come from ONM's own network build rather
+    than the raw snapshot power flow shown on the [Power Flow page](power-flow.md), which is
+    why they don't need to match that page's total-power reading exactly — the two pipelines
+    can apply different default scenario/multiplier assumptions on a large synthetic network
+    like this one.

@@ -66,7 +66,7 @@ value, and — like every study here — animate directly on the shared one-line
     summary for this feeder — the objective and dispatch solve correctly, but voltage-profile
     and loss reporting for this specific formulation needs a fix before it's trustworthy for
     presentation here. For a fully populated voltage/loss/loading result on this same feeder,
-    see the [Power Flow worked example](power-flow.md#worked-example), or use `ACPUPowerModel`
+    see the [Power Flow worked examples](power-flow.md#worked-examples), or use `ACPUPowerModel`
     with the Ipopt solver, which we also tested and traced to a convergence issue on this
     particular feeder rather than a reporting gap.
 
