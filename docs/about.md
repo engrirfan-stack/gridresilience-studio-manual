@@ -36,65 +36,10 @@ system simulation — the exact stack GridResilience Studio is built on.
 
 ## GridResilience Studio
 
-Irfan founded and developed GridResilience Studio, an integrated research software platform
-for power-system modeling, simulation, optimization, restoration, validation, visualization,
-and diagnostics. It grew directly out of the research above: a way to make the same
-OpenDSS/PowerModelsDistribution.jl/PowerModelsONM.jl workflow behind the publications below
+GridResilience Studio grew directly out of this research: a desktop application for
+power-system analysis and black-start restoration studies, built to make the same
+OpenDSS/PowerModelsDistribution.jl/PowerModelsONM.jl workflow used in the publications below
 accessible without hand-writing Julia scripts for every study.
-
-### End-to-end automation framework
-
-At its core, GridResilience Studio is an end-to-end automation framework that creates or
-imports OpenDSS networks, prepares load and PV profiles, generates uncertainty scenarios,
-configures studies, executes the Python and Julia backends, validates the resulting operating
-states in OpenDSS, and exports results as JSON, CSV, Excel, plots, and technical reports. The
-same pipeline carries a circuit from first component placement through to a finished,
-validated study — see [Circuit Modeling](user-guide/circuit-modeling.md) and
-[Scenario Generator](user-guide/circuit-modeling.md#scenario-generator) for how that looks in
-practice.
-
-### Studies and constraints
-
-The platform implements snapshot and time-series [power flow](studies/power-flow.md),
-snapshot and multi-period [optimal power flow](studies/opf.md), single-network and
-multinetwork [maximal load delivery](studies/mld.md), full-horizon and rolling-horizon
-[black-start restoration](studies/restoration.md), and MLD studies under load and PV
-uncertainty scenarios. Across these studies, it integrates voltage, thermal, ampacity,
-radiality, switching, DER, BESS, transformer-tap, capacitor-control, grid-forming-source, and
-intertemporal storage constraints — the same constraint families exposed as toggles on the
-[MLD settings page](studies/mld.md#selecting-constraints).
-
-### AI-based restoration research
-
-Beyond the optimization-based methods, Irfan has developed experimental AI-based restoration
-methods using multi-agent decision-making, reinforcement learning, and Decision Transformer
-models for topology reconfiguration, priority-based load pickup, DER and BESS dispatch, and
-electrical-feasibility screening — the research direction behind
-[AI Restoration](studies/ai-restoration.md).
-
-### Visual system builder and diagnostics
-
-A visual system builder lets you add, connect, edit, and configure buses, lines, switches,
-transformers, regulators, loads, generators, PV systems, BESS units, capacitors, and monitors,
-with automatic generation of OpenDSS-ready circuits — see
-[Interface Overview](user-guide/interface-overview.md) and
-[Component Library](user-guide/component-library.md). On top of that, the platform adds
-single-line visualization, component inspection, energized-path tracing, restoration
-playback, voltage and loading overlays, dispatch visualization, and scenario comparison.
-
-### GridMate
-
-Irfan also developed **GridMate**, an offline assistant built into the app that explains
-component properties, solver outputs, infeasible models, topology errors, voltage and
-thermal violations, invalid parameters, and OpenDSS validation failures — no API key or
-internet connection required for this mode. See the [GridMate Assistant](user-guide/gridmate.md)
-page for the full picture, including its optional LLM-agent mode for building and running
-studies from natural-language requests.
-
-### Technologies
-
-Python, Julia, JuMP, PowerModelsONM.jl, PowerModelsDistribution.jl, OpenDSS, PySide6, Gurobi,
-Ipopt, and HiGHS.
 
 ## Selected publications
 
