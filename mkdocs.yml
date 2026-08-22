@@ -69,3 +69,4 @@ nav:
   - Reference:
       - Supported Formats & Roadmap: reference/supported-formats.md
       - OpenDSS Component Property Reference: reference/opendss-component-reference.md
+  - About the Developer: about.md
