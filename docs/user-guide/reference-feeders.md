@@ -31,16 +31,25 @@ topology matters more than in a small feeder.
 
 ## Iowa 240-Bus
 
-A large synthetic distribution network (437 buses in its full model, commonly referred to by
-its nominal 240-bus size) used for multi-network/time-series MLD and restoration studies where
-a bigger, denser topology is needed. This feeder's reference file doesn't ship geographic bus
-coordinates, so the diagram below is a force-directed topology graph — real branch
-connectivity, auto-laid-out rather than geographically placed:
+A large synthetic distribution network used for multi-network/time-series MLD and restoration
+studies where a bigger, denser topology is needed. This feeder's reference file doesn't ship
+geographic bus coordinates, so the diagram below is a force-directed topology graph — real
+branch connectivity, auto-laid-out rather than geographically placed:
 
 <figure markdown>
   ![Iowa 240-bus topology graph](../assets/images/iowa240_topology.png)
-  <figcaption>437 buses, 439 branches, laid out by connectivity (Kamada&ndash;Kawai) since no geographic coordinates are available in the reference file.</figcaption>
+  <figcaption>437 buses total, laid out by connectivity (Kamada&ndash;Kawai) since no geographic coordinates are available in the reference file.</figcaption>
 </figure>
+
+!!! note "Why 437 buses, not 240"
+    The "240" in this feeder's name refers to its **240 primary distribution buses**
+    (`bus1001`, `bus1002`, ... — the actual topology nodes the name describes). The OpenDSS
+    circuit also includes **195 secondary-side buses** (`t_bus...`), one per service
+    transformer stepping down to customer voltage, plus a handful of substation and regulator
+    buses — 437 in total. That's standard for a feeder modeled down to the service-transformer
+    level, not an error: the same 437 comes back independently whether you solve the circuit
+    live in OpenDSS or just parse its `Line`/`Transformer` definitions directly, as this
+    manual's renderer does.
 
 See [Circuit Modeling](circuit-modeling.md) for how to import any of these — or your own
 feeder — into a new document.

@@ -111,6 +111,10 @@ at 671"* — without opening the results table yourself.
     | Total losses | 46.2 kW / 41.5 kvar |
     | Buses / lines | 437 / 435 |
 
+    !!! info "Why 437, not 240"
+        See [Reference Feeders](../user-guide/reference-feeders.md#iowa-240-bus) — the name
+        refers to 240 primary buses; the rest are secondary-side service-transformer buses.
+
     <figure markdown>
       ![Most-loaded lines on the Iowa 240-bus network](../assets/images/iowa240_line_loading.png)
       <figcaption>A much larger, lightly-loaded synthetic network — loading stays well under 15% on every line shown.</figcaption>
