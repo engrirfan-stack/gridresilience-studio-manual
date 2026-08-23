@@ -34,6 +34,15 @@ Technical background: Julia/JuMP, PowerModelsDistribution.jl, PowerModelsONM.jl,
 OpenDSS, mixed-integer optimization solvers, power electronics modeling, and physics-based
 system simulation — the exact stack GridResilience Studio is built on.
 
+## Experience
+
+| Role | Dates | Location |
+|---|---|---|
+| Data Capture Application Engineer Intern, Tesla | Sep. 2026 – May 2027 | 3500 Deer Creek Rd, Palo Alto, CA 94304 |
+| Ph.D. Researcher / Graduate Research Assistant, Texas A&M University | Aug. 2022 – Present | College Station, TX |
+| Summer Research Intern, Power Systems, Los Alamos National Laboratory | Summers 2024 and 2025 | Los Alamos, NM |
+| Teaching Assistant, ECEN 325 Electronics, Texas A&M University | — | College Station, TX |
+
 ## GridResilience Studio
 
 GridResilience Studio grew directly out of this research: a desktop application for
